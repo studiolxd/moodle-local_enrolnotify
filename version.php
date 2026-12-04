@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component    = 'local_enrolnotify';
-$plugin->release      = '2.0';
-$plugin->version      = 2026020400;
+$plugin->release      = '2.0.1';
+$plugin->version      = 2026120400;
 $plugin->requires     = 2025100600;
-$plugin->supported    = [501, 501];
+$plugin->supported    = [501, 503];
 $plugin->maturity     = MATURITY_STABLE;
