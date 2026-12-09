@@ -24,7 +24,6 @@ namespace local_enrolnotify;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class notification_helper {
-
     /**
      * Send enrolment confirmation to the student.
      *
