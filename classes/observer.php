@@ -42,6 +42,11 @@ class observer {
         // Retrieve the enrolment and related records.
         $ue = $DB->get_record('user_enrolments', ['id' => $event->objectid], '*', MUST_EXIST);
         $enrol = $DB->get_record('enrol', ['id' => $ue->enrolid], '*', MUST_EXIST);
+
+        // Only the enrolment methods chosen in the settings (by default, payment).
+        if (!in_array($enrol->enrol, notification_helper::get_enrol_methods(), true)) {
+            return;
+        }
         $user = \core_user::get_user($ue->userid, '*', MUST_EXIST);
         $course = get_course($enrol->courseid);
 

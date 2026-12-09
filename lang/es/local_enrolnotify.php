@@ -27,22 +27,22 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['emailbody_student'] = 'Hola, {$a->fullname}:
 
-Hemos recibido correctamente tu pago y tu matrícula en el curso {$a->coursename}.
+Tu matrícula en el curso «{$a->coursename}» está confirmada.
 
 Puedes acceder al curso desde el siguiente enlace:
 {$a->courseurl}';
 $string['emailbody_student_html'] = '<p>Hola, {$a->fullname}:</p>
-<p>Hemos recibido correctamente tu pago y tu matrícula en el curso <strong>{$a->coursename}</strong>.</p>
+<p>Tu matrícula en el curso <strong>{$a->coursename}</strong> está confirmada.</p>
 <p>Puedes acceder al curso desde el siguiente enlace:<br>
 <a href="{$a->courseurl}">{$a->courseurl}</a></p>';
-$string['emailbody_support'] = 'Se ha matriculado un nuevo alumno mediante pago en el curso "{$a->coursename}".
+$string['emailbody_support'] = 'Se ha matriculado un nuevo alumno en el curso «{$a->coursename}».
 
 Nombre: {$a->fullname}
 Correo: {$a->email}
 
 Enlace al curso:
 {$a->courseurl}';
-$string['emailbody_support_html'] = '<p>Se ha matriculado un nuevo alumno mediante pago en el curso <strong>{$a->coursename}</strong>.</p>
+$string['emailbody_support_html'] = '<p>Se ha matriculado un nuevo alumno en el curso <strong>{$a->coursename}</strong>.</p>
 <p>Nombre: {$a->fullname}<br>
 Correo: {$a->email}</p>
 <p>Enlace al curso:<br>
@@ -52,6 +52,9 @@ $string['emailsubject_support'] = 'Nuevo alumno matriculado en {$a->coursename}'
 $string['messageprovider:enrolment_confirmation'] = 'Confirmación de matrícula para estudiantes';
 $string['messageprovider:enrolment_notification'] = 'Notificación de nueva matrícula para el personal';
 $string['pluginname'] = 'Notificación de matrícula';
+$string['privacy:metadata'] = 'El plugin Enrol notify no guarda datos personales. Envía los avisos de matrícula con el sistema de mensajería de Moodle.';
+$string['settings_enrolmethods'] = 'Métodos de matriculación';
+$string['settings_enrolmethods_desc'] = 'Solo se avisa de las matrículas hechas con estos métodos. Por defecto, solo las matrículas con pago.';
 $string['settings_notify_admins'] = 'Notificar a los administradores';
 $string['settings_notify_admins_desc'] = 'Enviar una notificación a todos los administradores del sitio cuando un estudiante se matricula en un curso.';
 $string['settings_notify_editingteachers'] = 'Notificar a los profesores con edición';

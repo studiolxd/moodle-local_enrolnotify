@@ -24,6 +24,22 @@ namespace local_enrolnotify;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class notification_helper {
+    /** @var string[] Enrolment methods notified until the setting is saved. */
+    const DEFAULT_ENROL_METHODS = ['fee'];
+
+    /**
+     * Enrolment methods whose new enrolments are notified.
+     *
+     * @return string[] Enrolment plugin names, e.g. ['fee', 'manual'].
+     */
+    public static function get_enrol_methods(): array {
+        $config = get_config('local_enrolnotify', 'enrolmethods');
+        if ($config === false) {
+            return self::DEFAULT_ENROL_METHODS;
+        }
+        return array_values(array_filter(explode(',', (string) $config)));
+    }
+
     /**
      * Send enrolment confirmation to the student.
      *
