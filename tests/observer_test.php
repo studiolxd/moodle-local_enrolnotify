@@ -32,12 +32,13 @@ final class observer_test extends \advanced_testcase {
      * Enrols a new user in a new course with the given enrolment method.
      *
      * @param string $method Enrolment plugin name.
+     * @param array $userfields Fields of the user to create.
      * @return \stdClass The enrolled user.
      */
-    private function enrol_with(string $method): \stdClass {
+    private function enrol_with(string $method, array $userfields = []): \stdClass {
         global $DB;
         $course = $this->getDataGenerator()->create_course(['fullname' => 'Course A']);
-        $user = $this->getDataGenerator()->create_user();
+        $user = $this->getDataGenerator()->create_user($userfields);
         $plugin = enrol_get_plugin($method);
         $instance = $DB->get_record('enrol', ['courseid' => $course->id, 'enrol' => $method]);
         if (!$instance) {
@@ -53,11 +54,12 @@ final class observer_test extends \advanced_testcase {
      * Messages of this plugin sent while enrolling.
      *
      * @param string $method Enrolment plugin name.
+     * @param array $userfields Fields of the user to create.
      * @return array
      */
-    private function messages_when_enrolling_with(string $method): array {
+    private function messages_when_enrolling_with(string $method, array $userfields = []): array {
         $sink = $this->redirectMessages();
-        $this->enrol_with($method);
+        $this->enrol_with($method, $userfields);
         $messages = array_values(array_filter(
             $sink->get_messages(),
             fn($message) => $message->component === 'local_enrolnotify'
@@ -78,7 +80,7 @@ final class observer_test extends \advanced_testcase {
         $messages = $this->messages_when_enrolling_with('fee');
 
         $this->assertSame(['enrolment_confirmation', 'enrolment_notification'], array_column($messages, 'eventtype'));
-        $this->assertStringContainsString('Your enrolment in the course "Course A" is confirmed.', $messages[0]->fullmessage);
+        $this->assertStringContainsString('Your enrolment in "Course A" is confirmed', $messages[0]->fullmessage);
         $this->assertStringNotContainsString('payment', $messages[0]->fullmessage . $messages[1]->fullmessage);
     }
 
@@ -108,5 +110,26 @@ final class observer_test extends \advanced_testcase {
 
         set_config('enrolmethods', '', 'local_enrolnotify');
         $this->assertSame([], $this->messages_when_enrolling_with('manual'));
+    }
+
+    public function test_names_are_escaped_in_the_html_body(): void {
+        $this->resetAfterTest();
+        // The observer is external: it runs after the transaction is committed, and on PostgreSQL
+        // each test runs inside one that is never committed.
+        $this->preventResetByRollback();
+        unset_config('enrolmethods', 'local_enrolnotify');
+        set_config('notify_student', 1, 'local_enrolnotify');
+        set_config('notify_admins', 1, 'local_enrolnotify');
+
+        $messages = $this->messages_when_enrolling_with('fee', [
+            'firstname' => 'Ana & "Bea"',
+            'lastname' => "O'Neil",
+        ]);
+
+        $this->assertStringContainsString('Hi, Ana &amp; &quot;Bea&quot;.', $messages[0]->fullmessagehtml);
+        $this->assertStringContainsString('Ana &amp; &quot;Bea&quot; O&#039;Neil', $messages[1]->fullmessagehtml);
+        $this->assertStringNotContainsString('Ana & "Bea"', $messages[0]->fullmessagehtml . $messages[1]->fullmessagehtml);
+        // The plain text body keeps the name as typed.
+        $this->assertStringContainsString('Ana & "Bea" O\'Neil', $messages[1]->fullmessage);
     }
 }

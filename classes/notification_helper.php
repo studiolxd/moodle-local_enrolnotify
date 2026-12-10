@@ -56,6 +56,7 @@ class notification_helper {
 
         $a = (object) [
             'fullname'    => fullname($user),
+            'firstname'   => $user->firstname,
             'coursename'  => $coursename,
             'courseurl'    => $courseurl->out(false),
             'sitefullname' => format_string($SITE->fullname),
@@ -63,7 +64,7 @@ class notification_helper {
 
         $subject = get_string('emailsubject_student', 'local_enrolnotify', $a);
         $bodyplain = get_string('emailbody_student', 'local_enrolnotify', $a);
-        $bodyhtml = get_string('emailbody_student_html', 'local_enrolnotify', $a);
+        $bodyhtml = get_string('emailbody_student_html', 'local_enrolnotify', self::html_params($a));
 
         $message = new \core\message\message();
         $message->component         = 'local_enrolnotify';
@@ -108,7 +109,7 @@ class notification_helper {
 
         $subject = get_string('emailsubject_support', 'local_enrolnotify', $a);
         $bodyplain = get_string('emailbody_support', 'local_enrolnotify', $a);
-        $bodyhtml = get_string('emailbody_support_html', 'local_enrolnotify', $a);
+        $bodyhtml = get_string('emailbody_support_html', 'local_enrolnotify', self::html_params($a));
 
         $message = new \core\message\message();
         $message->component         = 'local_enrolnotify';
@@ -147,5 +148,24 @@ class notification_helper {
         }
 
         return get_role_users($roleid, $coursecontext, true, 'u.*');
+    }
+
+    /**
+     * Returns the string parameters ready for the HTML body.
+     *
+     * Names and email addresses are typed by users, so they are escaped; the course and site names already come from
+     * format_string(), which returns HTML.
+     *
+     * @param \stdClass $a The parameters used for the subject and the plain text body.
+     * @return \stdClass
+     */
+    private static function html_params(\stdClass $a): \stdClass {
+        $html = clone $a;
+        foreach (['fullname', 'firstname', 'email', 'courseurl'] as $field) {
+            if (isset($html->$field)) {
+                $html->$field = s($html->$field);
+            }
+        }
+        return $html;
     }
 }
