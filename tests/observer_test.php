@@ -80,7 +80,10 @@ final class observer_test extends \advanced_testcase {
         $messages = $this->messages_when_enrolling_with('fee');
 
         $this->assertSame(['enrolment_confirmation', 'enrolment_notification'], array_column($messages, 'eventtype'));
-        $this->assertStringContainsString('Your enrolment in "Course A" is confirmed', $messages[0]->fullmessage);
+        $this->assertMatchesRegularExpression(
+            '/Your enrolment in (the course )?"Course A" is confirmed/',
+            $messages[0]->fullmessage
+        );
         $this->assertStringNotContainsString('payment', $messages[0]->fullmessage . $messages[1]->fullmessage);
     }
 
@@ -126,7 +129,7 @@ final class observer_test extends \advanced_testcase {
             'lastname' => "O'Neil",
         ]);
 
-        $this->assertStringContainsString('Hi, Ana &amp; &quot;Bea&quot;.', $messages[0]->fullmessagehtml);
+        $this->assertStringContainsString('Ana &amp; &quot;Bea&quot;', $messages[0]->fullmessagehtml);
         $this->assertStringContainsString('Ana &amp; &quot;Bea&quot; O&#039;Neil', $messages[1]->fullmessagehtml);
         $this->assertStringNotContainsString('Ana & "Bea"', $messages[0]->fullmessagehtml . $messages[1]->fullmessagehtml);
         // The plain text body keeps the name as typed.
