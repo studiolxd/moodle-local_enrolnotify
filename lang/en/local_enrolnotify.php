@@ -25,30 +25,27 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['emailbody_student'] = 'Hi {$a->fullname},
+$string['emailbody_student'] = 'Hi {$a->firstname},
 
-Your enrolment in the course "{$a->coursename}" is confirmed.
+Your enrolment in "{$a->coursename}" is confirmed: you can start the course now.
 
-You can access the course using the following link:
+Go to the course:
+{$a->courseurl}
+
+You can come back to it whenever you like from My courses.';
+$string['emailbody_student_html'] = '<h1>You can start now</h1>
+<p>Hi, {$a->firstname}. Your enrolment in <strong>{$a->coursename}</strong> is confirmed.</p>
+<p><a href="{$a->courseurl}">Go to the course</a></p>
+<p>You can come back to it whenever you like from My courses.</p>';
+$string['emailbody_support'] = 'New enrolment in "{$a->coursename}": {$a->fullname} ({$a->email}).
+
+See the course:
 {$a->courseurl}';
-$string['emailbody_student_html'] = '<p>Hi {$a->fullname},</p>
-<p>Your enrolment in the course <strong>{$a->coursename}</strong> is confirmed.</p>
-<p>You can access the course using the following link:<br>
-<a href="{$a->courseurl}">{$a->courseurl}</a></p>';
-$string['emailbody_support'] = 'A new student has been enrolled in the course "{$a->coursename}".
-
-Name: {$a->fullname}
-Email: {$a->email}
-
-Course link:
-{$a->courseurl}';
-$string['emailbody_support_html'] = '<p>A new student has been enrolled in the course <strong>{$a->coursename}</strong>.</p>
-<p>Name: {$a->fullname}<br>
-Email: {$a->email}</p>
-<p>Course link:<br>
-<a href="{$a->courseurl}">{$a->courseurl}</a></p>';
-$string['emailsubject_student'] = 'Your enrolment in {$a->coursename} is confirmed';
-$string['emailsubject_support'] = 'New student enrolled in {$a->coursename}';
+$string['emailbody_support_html'] = '<h1>New enrolment</h1>
+<p>{$a->fullname} ({$a->email}) has enrolled in <strong>{$a->coursename}</strong>.</p>
+<p><a href="{$a->courseurl}">See the course</a></p>';
+$string['emailsubject_student'] = 'You can start "{$a->coursename}"';
+$string['emailsubject_support'] = 'New enrolment in {$a->coursename}';
 $string['messageprovider:enrolment_confirmation'] = 'Enrolment confirmation for students';
 $string['messageprovider:enrolment_notification'] = 'New enrolment notification for staff';
 $string['pluginname'] = 'Enrol notify';

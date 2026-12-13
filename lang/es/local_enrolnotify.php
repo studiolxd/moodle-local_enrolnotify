@@ -25,30 +25,27 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['emailbody_student'] = 'Hola, {$a->fullname}:
+$string['emailbody_student'] = 'Hola, {$a->firstname}:
 
-Tu matrícula en el curso «{$a->coursename}» está confirmada.
+Tu matrícula en «{$a->coursename}» está confirmada: ya puedes empezar el curso.
 
-Puedes acceder al curso desde el siguiente enlace:
+Ir al curso:
+{$a->courseurl}
+
+Puedes volver a él cuando quieras desde «Mis cursos».';
+$string['emailbody_student_html'] = '<h1>Ya puedes empezar</h1>
+<p>Hola, {$a->firstname}. Tu matrícula en <strong>{$a->coursename}</strong> está confirmada.</p>
+<p><a href="{$a->courseurl}">Ir al curso</a></p>
+<p>Puedes volver a él cuando quieras desde «Mis cursos».</p>';
+$string['emailbody_support'] = 'Nueva matrícula en «{$a->coursename}»: {$a->fullname} ({$a->email}).
+
+Ver el curso:
 {$a->courseurl}';
-$string['emailbody_student_html'] = '<p>Hola, {$a->fullname}:</p>
-<p>Tu matrícula en el curso <strong>{$a->coursename}</strong> está confirmada.</p>
-<p>Puedes acceder al curso desde el siguiente enlace:<br>
-<a href="{$a->courseurl}">{$a->courseurl}</a></p>';
-$string['emailbody_support'] = 'Se ha matriculado un nuevo alumno en el curso «{$a->coursename}».
-
-Nombre: {$a->fullname}
-Correo: {$a->email}
-
-Enlace al curso:
-{$a->courseurl}';
-$string['emailbody_support_html'] = '<p>Se ha matriculado un nuevo alumno en el curso <strong>{$a->coursename}</strong>.</p>
-<p>Nombre: {$a->fullname}<br>
-Correo: {$a->email}</p>
-<p>Enlace al curso:<br>
-<a href="{$a->courseurl}">{$a->courseurl}</a></p>';
-$string['emailsubject_student'] = 'Confirmación de matrícula en {$a->coursename}';
-$string['emailsubject_support'] = 'Nuevo alumno matriculado en {$a->coursename}';
+$string['emailbody_support_html'] = '<h1>Nueva matrícula</h1>
+<p>{$a->fullname} ({$a->email}) se ha matriculado en <strong>{$a->coursename}</strong>.</p>
+<p><a href="{$a->courseurl}">Ver el curso</a></p>';
+$string['emailsubject_student'] = 'Ya puedes empezar «{$a->coursename}»';
+$string['emailsubject_support'] = 'Nueva matrícula en {$a->coursename}';
 $string['messageprovider:enrolment_confirmation'] = 'Confirmación de matrícula para estudiantes';
 $string['messageprovider:enrolment_notification'] = 'Notificación de nueva matrícula para el personal';
 $string['pluginname'] = 'Notificación de matrícula';
