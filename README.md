@@ -8,9 +8,9 @@ site administrators, for the enrolment methods you choose (by default, only enro
 When a user is enrolled in a course with one of the chosen enrolment methods:
 
 - **The student** gets *"Your enrolment in the course … is confirmed"*, with a link to the course.
-- **Staff** chosen in the settings (specific users, or by role) *"A new student has been enrolled in the course …"*, with the
-  student's name and email and a link to the course: site administrators, managers, editing teachers and
-  non-editing teachers of that course (each person at most once).
+- **Staff** chosen in the settings get *"A new student has been enrolled in the course …"*, with the
+  student's name and email and a link to the course: specific users, site administrators, managers, editing
+  teachers and non-editing teachers of that course (each person at most once).
 
 Messages go through Moodle's messaging system, so every user can choose how they receive them (email, web
 notifications, mobile app) in their notification preferences. Suspended and deleted users are skipped.
