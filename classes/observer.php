@@ -65,6 +65,17 @@ class observer {
         // Track notified user IDs to avoid duplicate notifications.
         $notified = [];
 
+        // Notify the users chosen in the settings.
+        $chosen = get_config('local_enrolnotify', 'notify_users');
+        if ($chosen) {
+            foreach (get_users_from_config($chosen, 'local/enrolnotify:receivestaffnotification') as $recipient) {
+                if (!isset($notified[$recipient->id])) {
+                    notification_helper::send_staff_notification($recipient, $user, $course);
+                    $notified[$recipient->id] = true;
+                }
+            }
+        }
+
         // Notify site administrators.
         if (get_config('local_enrolnotify', 'notify_admins')) {
             $admins = get_admins();

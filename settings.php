@@ -64,6 +64,15 @@ if ($hassiteconfig) {
             ''
         ));
 
+        // Notify chosen users (among those who may receive staff notifications).
+        $settings->add(new admin_setting_users_with_capability(
+            'local_enrolnotify/notify_users',
+            get_string('settings_notify_users', 'local_enrolnotify'),
+            get_string('settings_notify_users_desc', 'local_enrolnotify'),
+            [],
+            'local/enrolnotify:receivestaffnotification'
+        ));
+
         // Notify administrators.
         $settings->add(new admin_setting_configcheckbox(
             'local_enrolnotify/notify_admins',

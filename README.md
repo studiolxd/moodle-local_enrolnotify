@@ -8,7 +8,7 @@ site administrators, for the enrolment methods you choose (by default, only enro
 When a user is enrolled in a course with one of the chosen enrolment methods:
 
 - **The student** gets *"Your enrolment in the course … is confirmed"*, with a link to the course.
-- **Staff** chosen in the settings get *"A new student has been enrolled in the course …"*, with the
+- **Staff** chosen in the settings (specific users, or by role) *"A new student has been enrolled in the course …"*, with the
   student's name and email and a link to the course: site administrators, managers, editing teachers and
   non-editing teachers of that course (each person at most once).
 
@@ -33,6 +33,7 @@ notifications, mobile app) in their notification preferences. Suspended and dele
 | --- | --- | --- |
 | Enrolment methods | Enrolment on payment | Only enrolments made with these methods are notified. |
 | Enable student notification | Yes | Confirmation to the enrolled student. |
+| Notify these users | Nobody | Notice to the users chosen, among those with the capability *Receive new enrolment notifications* (`local/enrolnotify:receivestaffnotification`: site administrators and, by default, managers). |
 | Notify administrators | No | Notice to every site administrator. |
 | Notify managers | No | Notice to users with the Manager role in the course (including category and site assignments). |
 | Notify editing teachers | No | Notice to the course's editing teachers. |

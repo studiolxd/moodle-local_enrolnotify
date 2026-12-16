@@ -115,6 +115,26 @@ final class observer_test extends \advanced_testcase {
         $this->assertSame([], $this->messages_when_enrolling_with('manual'));
     }
 
+    public function test_staff_notifications_go_to_the_chosen_users(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->preventResetByRollback();
+        // A manager holds the capability by default; a second one is not chosen.
+        $managerroleid = $DB->get_field('role', 'id', ['shortname' => 'manager'], MUST_EXIST);
+        $chosen = $this->getDataGenerator()->create_user();
+        $other = $this->getDataGenerator()->create_user();
+        role_assign($managerroleid, $chosen->id, \core\context\system::instance());
+        role_assign($managerroleid, $other->id, \core\context\system::instance());
+        set_config('enrolmethods', 'manual', 'local_enrolnotify');
+        set_config('notify_student', 0, 'local_enrolnotify');
+        set_config('notify_admins', 0, 'local_enrolnotify');
+        set_config('notify_users', (string) $chosen->id, 'local_enrolnotify');
+
+        $messages = $this->messages_when_enrolling_with('manual');
+        $this->assertCount(1, $messages);
+        $this->assertEquals($chosen->id, $messages[0]->useridto);
+    }
+
     public function test_names_are_escaped_in_the_html_body(): void {
         $this->resetAfterTest();
         // The observer is external: it runs after the transaction is committed, and on PostgreSQL
