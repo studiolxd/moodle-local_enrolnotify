@@ -34,7 +34,7 @@ Ir al curso:
 
 Puedes volver a él cuando quieras desde «Mis cursos».';
 $string['emailbody_student_html'] = '<h1>{$a->coursename}</h1>
-<p>Hola, {$a->firstname}. Tu matrícula está confirmada: ya puedes empezar.</p>
+<p>Hola, {$a->firstname}. Tu matrícula está confirmada.</p>
 <p><a href="{$a->courseurl}">Ir al curso</a></p>
 <p>Puedes volver a él cuando quieras desde «Mis cursos».</p>';
 $string['emailbody_support'] = 'Nueva matrícula en «{$a->coursename}»: {$a->fullname} ({$a->email}).
