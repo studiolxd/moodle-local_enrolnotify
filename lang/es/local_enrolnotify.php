@@ -44,7 +44,7 @@ Ver el curso:
 $string['emailbody_support_html'] = '<h1>Nueva matrícula</h1>
 <p>{$a->fullname} ({$a->email}) se ha matriculado en <strong>{$a->coursename}</strong>.</p>
 <p><a href="{$a->courseurl}">Ver el curso</a></p>';
-$string['emailsubject_student'] = 'Ya puedes empezar «{$a->coursename}»';
+$string['emailsubject_student'] = 'Matrícula en el curso {$a->coursename}';
 $string['emailsubject_support'] = 'Nueva matrícula en {$a->coursename}';
 $string['messageprovider:enrolment_confirmation'] = 'Confirmación de matrícula para estudiantes';
 $string['messageprovider:enrolment_notification'] = 'Notificación de nueva matrícula para el personal';

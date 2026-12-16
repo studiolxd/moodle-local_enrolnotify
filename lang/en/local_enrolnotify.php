@@ -44,7 +44,7 @@ See the course:
 $string['emailbody_support_html'] = '<h1>New enrolment</h1>
 <p>{$a->fullname} ({$a->email}) has enrolled in <strong>{$a->coursename}</strong>.</p>
 <p><a href="{$a->courseurl}">See the course</a></p>';
-$string['emailsubject_student'] = 'You can start "{$a->coursename}"';
+$string['emailsubject_student'] = 'Enrolment in the course {$a->coursename}';
 $string['emailsubject_support'] = 'New enrolment in {$a->coursename}';
 $string['messageprovider:enrolment_confirmation'] = 'Enrolment confirmation for students';
 $string['messageprovider:enrolment_notification'] = 'New enrolment notification for staff';
