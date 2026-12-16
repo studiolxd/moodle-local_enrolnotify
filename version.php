@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component    = 'local_enrolnotify';
-$plugin->release      = '2.3.0';
-$plugin->version      = 2026121600;
+$plugin->release      = '2.4.0';
+$plugin->version      = 2026121601;
 $plugin->requires     = 2024100700; // Moodle 4.5.
 $plugin->supported    = [405, 503]; // Moodle 4.5 to Moodle 5.3.
 $plugin->maturity     = MATURITY_STABLE;

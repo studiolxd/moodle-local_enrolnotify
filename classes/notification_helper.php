@@ -97,6 +97,8 @@ class notification_helper {
 
         $coursecontext = \core\context\course::instance($course->id);
         $courseurl = new \moodle_url('/course/view.php', ['id' => $course->id]);
+        // Staff look after the course's people: the button opens its participants.
+        $participantsurl = new \moodle_url('/user/index.php', ['id' => $course->id]);
         $coursename = format_string($course->fullname, true, ['context' => $coursecontext]);
 
         $a = (object) [
@@ -104,6 +106,7 @@ class notification_helper {
             'email'        => $user->email,
             'coursename'   => $coursename,
             'courseurl'     => $courseurl->out(false),
+            'participantsurl' => $participantsurl->out(false),
             'sitefullname' => format_string($SITE->fullname),
         ];
 
@@ -123,7 +126,7 @@ class notification_helper {
         $message->fullmessagehtml   = $bodyhtml;
         $message->smallmessage      = $subject;
         $message->notification      = 1;
-        $message->contexturl        = $courseurl->out(false);
+        $message->contexturl        = $participantsurl->out(false);
         $message->contexturlname    = $coursename;
 
         message_send($message);
@@ -161,7 +164,7 @@ class notification_helper {
      */
     private static function html_params(\stdClass $a): \stdClass {
         $html = clone $a;
-        foreach (['fullname', 'firstname', 'email', 'courseurl'] as $field) {
+        foreach (['fullname', 'firstname', 'email', 'courseurl', 'participantsurl'] as $field) {
             if (isset($html->$field)) {
                 $html->$field = s($html->$field);
             }

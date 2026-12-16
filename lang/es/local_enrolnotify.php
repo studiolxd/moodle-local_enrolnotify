@@ -39,11 +39,11 @@ $string['emailbody_student_html'] = '<h1>{$a->coursename}</h1>
 <p>Puedes volver a él cuando quieras desde «Mis cursos».</p>';
 $string['emailbody_support'] = 'Nueva matrícula en «{$a->coursename}»: {$a->fullname} ({$a->email}).
 
-Ver el curso:
-{$a->courseurl}';
+Ver los participantes:
+{$a->participantsurl}';
 $string['emailbody_support_html'] = '<h1>Nueva matrícula</h1>
 <p>{$a->fullname} ({$a->email}) se ha matriculado en <strong>{$a->coursename}</strong>.</p>
-<p><a href="{$a->courseurl}">Ver el curso</a></p>';
+<p><a href="{$a->participantsurl}">Ver los participantes</a></p>';
 $string['emailsubject_student'] = 'Matrícula en el curso {$a->coursename}';
 $string['emailsubject_support'] = 'Nueva matrícula en {$a->coursename}';
 $string['enrolnotify:receivestaffnotification'] = 'Recibir avisos de nuevas matrículas';

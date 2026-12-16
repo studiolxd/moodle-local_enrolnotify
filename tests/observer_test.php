@@ -133,6 +133,9 @@ final class observer_test extends \advanced_testcase {
         $messages = $this->messages_when_enrolling_with('manual');
         $this->assertCount(1, $messages);
         $this->assertEquals($chosen->id, $messages[0]->useridto);
+        // Staff are sent to the course's participants.
+        $this->assertStringContainsString('/user/index.php?id=', $messages[0]->fullmessagehtml);
+        $this->assertStringContainsString('/user/index.php?id=', $messages[0]->contexturl);
     }
 
     public function test_names_are_escaped_in_the_html_body(): void {
